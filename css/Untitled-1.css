@@ -1,0 +1,171 @@
+/* ===================================================
+   CSS UTAMA - WEBSITE PUBLIK TK CERIA (VERSI FINAL)
+   =================================================== */
+
+/* 1. VARIABEL & PENGATURAN DASAR
+----------------------------------------------------- */
+:root {
+  --primary-blue: #3498db; /* Biru Langit yang Ceria */
+  --accent-yellow: #f1c40f; /* Kuning Matahari */
+  --friendly-green: #2ecc71; /* Hijau Daun */
+  --soft-red: #e74c3c; /* Merah Tomat */
+  --dark-text: #34495e; /* Abu-abu Tua untuk Teks */
+  --font-heading: 'Fredoka One', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #f8f9fa; /* Warna dasar halaman */
+}
+
+main {
+  background-color: #fff;
+}
+
+/* 2. NAVBAR PUBLIK (VERSI FINAL & RAPI)
+----------------------------------------------------- */
+.navbar {
+  transition: background-color 0.4s ease, padding 0.3s ease;
+  padding-top: 0.08rem;
+  padding-bottom: 0.08rem;
+  z-index: 1030; /* Memastikan navbar selalu di paling depan */
+}
+
+/* Aturan UMUM untuk Brand/Logo Navbar */
+.navbar-brand {
+  font-family: 'Pacifico', cursive !important; /* Font Pacifico diterapkan di semua kondisi */
+  font-size: 1.6rem !important;
+  transition: color 0.4s ease;
+}
+
+/* Aturan UMUM untuk Link Menu */
+.navbar-nav .nav-link {
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 8px;
+  transition: color 0.4s ease;
+}
+
+/* ---- KONDISI NAVBAR TRANSPARAN (DI ATAS HERO) ---- */
+.navbar:not(.scrolled):not(.solid-nav) .navbar-brand {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.navbar:not(.scrolled):not(.solid-nav) .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- KONDISI NAVBAR SOLID (SAAT SCROLL / HALAMAN LAIN) ---- */
+.navbar.scrolled,
+.navbar.solid-nav {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.navbar.scrolled .navbar-brand,
+.navbar.solid-nav .navbar-brand {
+  color: var(--primary-blue) !important;
+  text-shadow: none;
+}
+.navbar.scrolled .nav-link,
+.navbar.solid-nav .nav-link {
+  color: var(--dark-text) !important;
+  text-shadow: none;
+}
+
+/* ---- ANIMASI GARIS BAWAH ---- */
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-yellow);
+  transition: width 0.3s ease-in-out;
+}
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+/* 3. HERO SECTION (Hanya Latar Belakang Foto Buram)
+----------------------------------------------------- */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  color: #fff;
+  background: linear-gradient(rgba(40, 60, 100, 0.4), rgba(40, 60, 100, 0.4)), url('../img/bg.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+/* Efek blur pada background menggunakan pseudo-element */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  backdrop-filter: blur(2px);
+}
+
+/* Pastikan konten hero tetap di atas lapisan blur */
+.hero-section .container {
+  position: relative;
+}
+
+.hero-section h1 {
+  font-family: var(--font-heading);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Tombol di Hero Section */
+.hero-section .btn-primary {
+  background-color: var(--accent-yellow);
+  border-color: var(--accent-yellow);
+  color: var(--dark-text);
+}
+
+.btn-primary {
+  background-color: var(--friendly-green); /* Menggunakan warna hijau */
+  border-color: var(--friendly-green);
+  color: #fff; /* Teks menjadi putih agar kontras */
+}
+
+/* ===================================================
+   STYLING UNTUK MENU NAVBAR YANG AKTIF
+   =================================================== */
+
+/* Mengatur padding pada link agar pil terlihat bagus */
+.navbar-nav .nav-link {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Gaya untuk link navbar yang aktif saat di atas hero (transparan) */
+.navbar:not(.scrolled) .nav-link.active {
+  background-color: #fff;
+  color: var(--primary-blue) !important; /* Teks jadi biru */
+  text-shadow: none;
+  border-radius: 50px;
+}
+
+/* Gaya untuk link navbar yang aktif saat di-scroll atau di halaman lain */
+.navbar.scrolled .nav-link.active,
+.navbar.solid-nav .nav-link.active {
+  background-color: var(--primary-blue);
+  color: #fff !important; /* Teks jadi putih */
+  text-shadow: none;
+  border-radius: 50px;
+}
+
+/* Menghilangkan efek garis bawah pada link yang sedang aktif */
+.navbar-nav .nav-link.active::after {
+  width: 0 !important; /* Jangan tampilkan garis bawah jika menu aktif */
+}

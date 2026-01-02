@@ -1,0 +1,124 @@
+/* ===================================================
+   DESAIN BARU PANEL ADMIN (TEMA GELAP & MODERN)
+   =================================================== */
+
+:root {
+  --sidebar-bg: #1e293b; /* Biru Gelap Keabuan */
+  --content-bg: #f1f5f9; /* Abu-abu Sangat Terang */
+  --accent-orange: #f97316; /* Oranye sebagai Aksen */
+  --text-light: #e2e8f0; /* Teks Terang */
+  --text-muted: #94a3b8; /* Teks Abu-abu */
+  --text-dark: #0f172a; /* Teks Gelap Pekat */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--content-bg);
+  color: var(--text-dark);
+}
+
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+#sidebar {
+  min-width: 280px;
+  max-width: 280px;
+  background: var(--sidebar-bg);
+  color: var(--text-light);
+  transition: all 0.3s;
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+  margin-bottom: 1rem;
+  /* Tambahan untuk perataan */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Aturan baru untuk ikon */
+.sidebar-header i {
+  font-size: 1.8rem; /* Sedikit memperbesar ikon */
+  margin-right: 12px; /* Memberi jarak antara ikon dan teks */
+  color: #fff;
+}
+
+/* Aturan baru untuk teks */
+.sidebar-header span {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0 1rem;
+  margin: 0;
+}
+
+.sidebar-menu-item a,
+.sidebar-menu-item .dropdown-toggle {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.sidebar-menu-item a:hover,
+.sidebar-menu-item .dropdown-toggle:hover {
+  background: var(--accent-orange);
+  color: #fff;
+}
+
+.sidebar-menu-item.active > a {
+  background: var(--accent-orange);
+  color: #fff;
+  font-weight: 600;
+}
+
+.sidebar-menu-item a i,
+.sidebar-menu-item .dropdown-toggle i {
+  margin-right: 1rem;
+  font-size: 1.3rem;
+  width: 25px;
+  text-align: center;
+}
+
+/* Dropdown Menu di Sidebar */
+.sidebar-submenu {
+  padding-left: 2rem; /* Sub-menu sedikit menjorok ke dalam */
+}
+.sidebar-submenu .sidebar-menu-item a {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  font-size: 0.95rem;
+}
+.sidebar-submenu .sidebar-menu-item.active a {
+  font-weight: bold;
+  color: var(--accent-orange);
+  background: none;
+}
+
+/* KONTEN UTAMA */
+#main-content {
+  flex-grow: 1;
+  padding: 1.5rem;
+}
+
+.top-bar {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}

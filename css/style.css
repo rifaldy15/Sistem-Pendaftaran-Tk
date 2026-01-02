@@ -1,0 +1,346 @@
+/* ===================================================
+   CSS UTAMA - WEBSITE PUBLIK TK CERIA (REVISI WARNA)
+   =================================================== */
+
+/* 1. VARIABEL & PENGATURAN DASAR
+----------------------------------------------------- */
+:root {
+  --primary-color: #ff5841; /* Oranye Sunset */
+  --secondary-color: #c53678; /* Violet */
+  --accent-white: #ffffff; /* Putih */
+  --text-dark: #222;
+  --font-heading: 'Fredoka One', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--accent-white);
+  color: var(--text-dark);
+}
+
+main {
+  background-color: var(--accent-white);
+}
+
+/* 2. NAVBAR PUBLIK
+----------------------------------------------------- */
+.navbar {
+  transition: background-color 0.4s ease, padding 0.3s ease;
+  padding-top: 0.08rem;
+  padding-bottom: 0.08rem;
+  z-index: 1030;
+}
+
+.navbar-brand {
+  font-family: 'Pacifico', cursive !important;
+  font-size: 1.6rem !important;
+  transition: color 0.4s ease;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 8px;
+  transition: color 0.4s ease;
+}
+
+/* TRANSPARAN NAVBAR */
+.navbar:not(.scrolled):not(.solid-nav) .navbar-brand,
+.navbar:not(.scrolled):not(.solid-nav) .nav-link {
+  color: var(--accent-white) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* NAVBAR SAAT DI-SCROLL / NON-HERO */
+.navbar.scrolled,
+.navbar.solid-nav {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.navbar.scrolled .navbar-brand,
+.navbar.solid-nav .navbar-brand {
+  color: var(--primary-color) !important;
+  text-shadow: none;
+}
+
+.navbar.scrolled .nav-link,
+.navbar.solid-nav .nav-link {
+  color: var(--text-dark) !important;
+  text-shadow: none;
+}
+
+/* GARIS BAWAH NAVLINK */
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+
+/* 3. HERO SECTION
+----------------------------------------------------- */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: url('../img/bg.jpg') no-repeat center center;
+  background-size: cover;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Overlay super lembut dan blur */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(rgba(197, 54, 120, 0.15), /* violet lembut */ rgba(255, 88, 65, 0.15) /* oranye lembut */);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+/* Pastikan konten tetap terlihat di atas overlay */
+.hero-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Teks di hero */
+.hero-section h1 {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* bayangan ringan */
+  margin-bottom: 1rem;
+}
+
+.hero-section p {
+  font-size: 1.1rem;
+  color: #f8f9fa;
+}
+
+/* Tombol Hero */
+.hero-section .btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--accent-white);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--accent-white);
+}
+
+/* ===================================================
+   STYLING UNTUK MENU NAVBAR YANG AKTIF
+   =================================================== */
+.navbar-nav .nav-link {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.navbar:not(.scrolled) .nav-link.active {
+  background-color: var(--accent-white);
+  color: var(--primary-color) !important;
+  border-radius: 50px;
+  text-shadow: none;
+}
+
+.navbar.scrolled .nav-link.active,
+.navbar.solid-nav .nav-link.active {
+  background-color: var(--primary-color);
+  color: var(--accent-white) !important;
+  border-radius: 50px;
+  text-shadow: none;
+}
+
+.navbar-nav .nav-link.active::after {
+  width: 0 !important;
+}
+
+.gallery-card {
+  border: 1px solid #eee;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.gallery-card img {
+  width: 400px;
+  height: 280px;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(197, 54, 120, 0.2); /* violet glow */
+}
+
+.gallery-card:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-card-title {
+  padding: 12px 16px;
+  font-weight: 600;
+  color: #333;
+  background-color: #fff;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.gallery-card:hover .gallery-card-title {
+  background-color: #c53678;
+  color: #fff;
+}
+
+.fasilitas-card {
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fasilitas-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(255, 88, 65, 0.2); /* oranye glow */
+}
+
+.fasilitas-card i {
+  color: #c53678; /* violet */
+}
+
+.fasilitas-card h5 {
+  color: #ff5841; /* oranye */
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+/*============================================================== pendaftaran==============================*/
+/* Gaya untuk Formulir Pendaftaran */
+.card {
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card-body {
+  background-color: #fff;
+  border-radius: 16px;
+}
+
+h2.fw-bold {
+  color: #ff5841; /* oranye sunset */
+}
+
+h6.text-primary {
+  color: #c53678 !important; /* violet */
+}
+
+.btn-primary {
+  background-color: #ff5841;
+  border-color: #ff5841;
+}
+
+.btn-primary:hover {
+  background-color: #d8442e;
+  border-color: #d8442e;
+}
+
+.btn-secondary {
+  background-color: #c53678;
+  border-color: #c53678;
+}
+
+.btn-secondary:hover {
+  background-color: #a62d63;
+  border-color: #a62d63;
+}
+
+.form-control,
+.form-check-input {
+  border-radius: 8px;
+}
+
+.alert-info {
+  background-color: rgba(255, 88, 65, 0.1);
+  border: none;
+  color: #ff5841;
+  font-weight: 600;
+}
+
+/*================================================kontak==================================*/
+/* Kartu Umum */
+.card {
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Judul Kartu */
+.card-title {
+  color: #ff5841;
+}
+
+/* Ikon Kontak */
+.contact-item i {
+  color: #c53678;
+}
+
+/* Form */
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #ff5841;
+  box-shadow: 0 0 0 0.2rem rgba(255, 88, 65, 0.25);
+}
+
+/* Tombol Kirim */
+.btn-primary {
+  background-color: #ff5841;
+  border-color: #ff5841;
+  border-radius: 50px;
+  padding: 10px 24px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #e14c33;
+  border-color: #e14c33;
+}
+
+/* Peta */
+iframe {
+  border-radius: 12px;
+  filter: grayscale(0%) brightness(98%);
+}
+.text-primary {
+  color: #c53678 !important;
+}

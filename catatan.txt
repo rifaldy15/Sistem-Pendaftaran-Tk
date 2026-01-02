@@ -1,0 +1,1 @@
+Upload Dokumen saat Mendaftar: Menambahkan kolom bagi pendaftar untuk langsung mengunggah dokumen seperti Akta Kelahiran atau Kartu Keluarga.
